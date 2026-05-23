@@ -20,7 +20,7 @@ locals {
 }
 
 module "server_user_data_file" {
-  source                    = "git::git@github.com:wszychta/terraform-module.hcloud-user-data?ref=2.2.2"
+  source                    = "git::git@github.com:wszychta/terraform-module.hcloud-user-data?ref=add-new-images"
   count                     = var.external_user_data_file == null && local.server_type_family != "ccx" ? 1 : 0
   server_type               = var.server_type
   server_image              = var.server_image
@@ -41,7 +41,7 @@ module "server_user_data_file" {
 resource "hcloud_primary_ip" "v4" {
   count             = var.server_enable_public_ipv4 && var.server_public_ipv4_id == null ? 1 : 0
   name              = "${var.server_name}-public-ipv4"
-  datacenter        = var.server_datacenter
+  location          = var.server_datacenter
   type              = "ipv4"
   assignee_type     = "server"
   auto_delete       = var.server_auto_delete_public_ips
@@ -52,7 +52,7 @@ resource "hcloud_primary_ip" "v4" {
 resource "hcloud_primary_ip" "v6" {
   count             = var.server_enable_public_ipv6 && var.server_public_ipv4_id == null ? 1 : 0
   name              = "${var.server_name}-public-ipv6"
-  datacenter        = var.server_datacenter
+  location          = var.server_datacenter
   type              = "ipv6"
   assignee_type     = "server"
   auto_delete       = var.server_auto_delete_public_ips
@@ -65,7 +65,7 @@ resource "hcloud_server" "server_with_lifecycle_rules" {
   server_type             = var.server_type
   image                   = var.server_image
   allow_deprecated_images = var.allow_deprecated_images
-  datacenter              = var.server_datacenter
+  location                = var.server_datacenter
   ssh_keys                = var.server_ssh_keys
   keep_disk               = var.server_keep_disk
   iso                     = var.server_iso
