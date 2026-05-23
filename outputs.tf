@@ -31,7 +31,7 @@ output "server_location" {
 }
 
 output "server_datacenter" {
-  value       = hcloud_server.server_with_lifecycle_rules.datacenter
+  value       = hcloud_server.server_with_lifecycle_rules.location
   description = "The name of the datacenter used for this instance"
 }
 

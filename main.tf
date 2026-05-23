@@ -43,7 +43,6 @@ resource "hcloud_primary_ip" "v4" {
   name              = "${var.server_name}-public-ipv4"
   location          = var.server_datacenter
   type              = "ipv4"
-  assignee_type     = "server"
   auto_delete       = var.server_auto_delete_public_ips
   delete_protection = var.server_enable_protection
   labels            = var.server_labels
@@ -54,7 +53,6 @@ resource "hcloud_primary_ip" "v6" {
   name              = "${var.server_name}-public-ipv6"
   location          = var.server_datacenter
   type              = "ipv6"
-  assignee_type     = "server"
   auto_delete       = var.server_auto_delete_public_ips
   delete_protection = var.server_enable_protection
   labels            = var.server_labels
